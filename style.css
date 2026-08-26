@@ -1,0 +1,1107 @@
+/* =========================================================
+   VARIÁVEIS
+========================================================= */
+
+:root {
+    --bg: #060914;
+    --panel: #0d1429;
+    --panel-2: #101a34;
+    --border: #29375b;
+
+    --primary: #5969ff;
+    --cyan: #45eaff;
+    --purple: #b879ff;
+    --green: #63f5b0;
+    --danger: #ff6584;
+
+    --text: #f7f8ff;
+    --muted: #a9b3cc;
+}
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    color: var(--text);
+    background: var(--bg);
+
+    overflow-x: hidden;
+}
+
+
+/* =========================================================
+   FUNDO
+========================================================= */
+
+body::before {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+
+    background:
+        radial-gradient(
+            circle at 15% 15%,
+            #303cff44,
+            transparent 28%
+        ),
+
+        radial-gradient(
+            circle at 85% 20%,
+            #00d9ff22,
+            transparent 25%
+        ),
+
+        radial-gradient(
+            circle at 50% 90%,
+            #a03cff22,
+            transparent 30%
+        );
+}
+
+body::after {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+
+    opacity: 0.16;
+
+    background-image:
+        linear-gradient(
+            #fff1 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            90deg,
+            #fff1 1px,
+            transparent 1px
+        );
+
+    background-size: 42px 42px;
+}
+
+
+/* =========================================================
+   BARRA SUPERIOR
+========================================================= */
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 14px 22px;
+
+    background: #060914d9;
+
+    backdrop-filter: blur(14px);
+
+    border-bottom: 1px solid #ffffff12;
+}
+
+
+/* LOGO */
+
+.logo {
+    color: #fff;
+
+    text-decoration: none;
+
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--cyan);
+}
+
+
+/* LINK VOLTAR */
+
+.back-link {
+    color: #cbd2eb;
+
+    text-decoration: none;
+
+    font-size: 0.9rem;
+}
+
+.back-link:hover {
+    color: #fff;
+}
+
+
+/* =========================================================
+   CONTAINER PRINCIPAL
+========================================================= */
+
+.page {
+    width: min(
+        1050px,
+        calc(100% - 32px)
+    );
+
+    margin: 0 auto;
+
+    padding: 55px 0 80px;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero {
+    text-align: center;
+
+    margin-bottom: 35px;
+}
+
+
+/* BADGE */
+
+.badge {
+    display: inline-block;
+
+    padding: 8px 14px;
+
+    border: 1px solid #6473ff;
+    border-radius: 999px;
+
+    color: #bfc8ff;
+
+    background: #5265ff14;
+
+    font-size: 0.75rem;
+    font-weight: 800;
+
+    letter-spacing: 1px;
+}
+
+
+/* TÍTULO */
+
+.hero h1 {
+    margin: 18px 0 10px;
+
+    font-size: clamp(
+        2.5rem,
+        7vw,
+        4.8rem
+    );
+
+    line-height: 0.95;
+
+    letter-spacing: -3px;
+}
+
+
+/* TEXTO GRADIENTE */
+
+.gradient {
+    background: linear-gradient(
+        90deg,
+        #7d8cff,
+        #45eaff,
+        #d08cff
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+}
+
+
+/* DESCRIÇÃO */
+
+.hero p {
+    max-width: 680px;
+
+    margin: auto;
+
+    color: var(--muted);
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   ABAS DOS JOGOS
+========================================================= */
+
+.game-tabs {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    margin-bottom: 25px;
+
+    flex-wrap: wrap;
+}
+
+
+.tab {
+    border: 1px solid var(--border);
+
+    background: #0d1429;
+
+    color: #bfc8df;
+
+    padding: 12px 18px;
+
+    border-radius: 12px;
+
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+.tab:hover,
+.tab.active {
+    color: #fff;
+
+    background: #5969ff22;
+
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 25px #5969ff20;
+}
+
+
+/* =========================================================
+   TELA DOS JOGOS
+========================================================= */
+
+.game-screen {
+    display: none;
+
+    animation: screenIn 0.35s ease;
+}
+
+
+.game-screen.active {
+    display: block;
+}
+
+
+/* ANIMAÇÃO DE ENTRADA */
+
+@keyframes screenIn {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+/* =========================================================
+   CARD DO JOGO
+========================================================= */
+
+.game-card {
+    padding: 32px;
+
+    background: #0d1429ee;
+
+    border: 1px solid var(--border);
+
+    border-radius: 24px;
+
+    box-shadow:
+        0 25px 70px #0006;
+}
+
+
+/* =========================================================
+   CABEÇALHO DO JOGO
+========================================================= */
+
+.game-header {
+    text-align: center;
+
+    margin-bottom: 25px;
+}
+
+
+.game-icon {
+    font-size: 3rem;
+
+    margin-bottom: 8px;
+}
+
+
+.game-header h2 {
+    margin: 0 0 8px;
+
+    font-size: 2rem;
+}
+
+
+.game-header p {
+    max-width: 620px;
+
+    margin: 0 auto;
+
+    color: var(--muted);
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   BOTÕES DO JO KEN PO
+========================================================= */
+
+.choices {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+}
+
+
+.choice {
+    min-width: 145px;
+
+    padding: 16px 20px;
+
+    border: 1px solid #3a4972;
+
+    border-radius: 14px;
+
+    background: #101a34;
+
+    color: #fff;
+
+    font-size: 1rem;
+
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+.choice:hover {
+    transform: translateY(-4px);
+
+    border-color: var(--cyan);
+
+    box-shadow:
+        0 10px 30px #45eaff22;
+}
+
+
+/* BOTÃO DESABILITADO */
+
+.choice:disabled {
+    opacity: 0.5;
+
+    cursor: not-allowed;
+
+    transform: none;
+}
+
+
+/* =========================================================
+   RESULTADO DO JO KEN PO
+========================================================= */
+
+.jokenpo-result {
+    min-height: 180px;
+
+    margin-top: 25px;
+
+    display: grid;
+
+    place-items: center;
+
+    padding: 20px;
+
+    text-align: center;
+
+    border-radius: 16px;
+
+    background: #080e20;
+
+    border: 1px solid #253253;
+
+    line-height: 1.7;
+}
+
+
+.jokenpo-result.processing {
+    border-color: var(--cyan);
+
+    box-shadow:
+        0 0 35px #45eaff22;
+}
+
+
+.jokenpo-result.win {
+    animation:
+        resultGlow 0.9s ease;
+
+    border-color: var(--green);
+}
+
+
+.jokenpo-result.lose {
+    animation:
+        resultGlowRed 0.9s ease;
+
+    border-color: var(--danger);
+}
+
+
+.jokenpo-result.draw {
+    animation:
+        resultGlowBlue 0.9s ease;
+
+    border-color: var(--primary);
+}
+
+
+.jokenpo-result span {
+    color: #8f9ab7;
+}
+
+
+/* =========================================================
+   BRILHO - VITÓRIA
+========================================================= */
+
+@keyframes resultGlow {
+
+    0% {
+        box-shadow:
+            0 0 0 #63f5b000;
+
+        transform:
+            scale(0.98);
+    }
+
+    50% {
+        box-shadow:
+            0 0 55px #63f5b066;
+
+        transform:
+            scale(1.02);
+    }
+
+    100% {
+        box-shadow:
+            0 0 0 #63f5b000;
+
+        transform:
+            scale(1);
+    }
+}
+
+
+/* =========================================================
+   BRILHO - DERROTA
+========================================================= */
+
+@keyframes resultGlowRed {
+
+    0% {
+        box-shadow:
+            0 0 0 #ff658400;
+    }
+
+    50% {
+        box-shadow:
+            0 0 55px #ff658455;
+    }
+
+    100% {
+        box-shadow:
+            0 0 0 #ff658400;
+    }
+}
+
+
+/* =========================================================
+   BRILHO - EMPATE
+========================================================= */
+
+@keyframes resultGlowBlue {
+
+    0% {
+        box-shadow:
+            0 0 0 #5969ff00;
+    }
+
+    50% {
+        box-shadow:
+            0 0 55px #5969ff66;
+    }
+
+    100% {
+        box-shadow:
+            0 0 0 #5969ff00;
+    }
+}
+
+
+/* =========================================================
+   COMPUTADOR PROCESSANDO
+========================================================= */
+
+.processing-pc {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+.pc {
+    width: 150px;
+}
+
+
+/* MONITOR */
+
+.monitor {
+    height: 88px;
+
+    padding: 7px;
+
+    border: 3px solid #6877a5;
+
+    border-radius: 9px;
+
+    background: #050913;
+
+    box-shadow:
+        0 0 25px #45eaff20;
+}
+
+
+/* TELA */
+
+.screen {
+    height: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 4px;
+
+    background: #081329;
+
+    color: var(--cyan);
+
+    font-size: 1.4rem;
+
+    overflow: hidden;
+}
+
+
+/* PONTINHOS */
+
+.loading-dots span {
+    animation:
+        blink 1s infinite;
+}
+
+
+.loading-dots span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+
+.loading-dots span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 0.15;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+
+/* BASE DO MONITOR */
+
+.monitor-base {
+    width: 45px;
+
+    height: 9px;
+
+    margin: 3px auto 0;
+
+    border-radius: 3px;
+
+    background: #6877a5;
+}
+
+
+/* TECLADO */
+
+.keyboard {
+    width: 95px;
+
+    height: 9px;
+
+    margin: 3px auto 0;
+
+    border-radius: 3px;
+
+    background: #455276;
+}
+
+
+/* TEXTO PROCESSANDO */
+
+.process-text {
+    color: var(--cyan);
+
+    font-weight: 800;
+
+    letter-spacing: 0.8px;
+}
+
+
+/* =========================================================
+   ÁREA DO CLIQUE RÁPIDO
+========================================================= */
+
+.click-area {
+    position: relative;
+
+    min-height: 430px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    overflow: hidden;
+
+    border-radius: 18px;
+
+    background: #080e20;
+
+    border: 1px solid #253253;
+}
+
+
+/* INSTRUÇÕES */
+
+.click-instructions {
+    text-align: center;
+
+    max-width: 480px;
+
+    color: var(--muted);
+}
+
+
+/* =========================================================
+   CONTAGEM REGRESSIVA
+========================================================= */
+
+.countdown {
+    min-height: 125px;
+
+    display: grid;
+
+    place-items: center;
+
+    margin-bottom: 15px;
+
+    font-size: clamp(
+        4rem,
+        13vw,
+        7rem
+    );
+
+    font-weight: 900;
+
+    color: #fff;
+
+    text-shadow:
+        0 0 35px #5969ff88;
+}
+
+
+/* GO! */
+
+.countdown.go {
+    color: var(--green);
+
+    text-shadow:
+        0 0 45px #63f5b088;
+
+    animation:
+        goPulse 0.45s ease;
+}
+
+
+@keyframes goPulse {
+
+    0% {
+        transform:
+            scale(0.65);
+
+        opacity: 0.3;
+    }
+
+    100% {
+        transform:
+            scale(1);
+
+        opacity: 1;
+    }
+}
+
+
+/* BOTÃO COMEÇAR */
+
+.start-click {
+    margin-top: 15px;
+}
+
+
+/* =========================================================
+   ALVO DO CLIQUE
+========================================================= */
+
+.click-target {
+    position: absolute;
+
+    display: none;
+
+    width: 125px;
+
+    height: 125px;
+
+    border-radius: 50%;
+
+    border: 3px solid #fff;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--purple)
+        );
+
+    color: #fff;
+
+    font-size: 1.1rem;
+
+    font-weight: 900;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 20px #5969ff77,
+        0 0 55px #b879ff33;
+
+    animation:
+        targetPulse 1s infinite;
+}
+
+
+.click-target.visible {
+    display: grid;
+
+    place-items: center;
+}
+
+
+@keyframes targetPulse {
+
+    0%,
+    100% {
+        transform:
+            scale(1);
+    }
+
+    50% {
+        transform:
+            scale(1.06);
+    }
+}
+
+
+/* =========================================================
+   POPUP DO RESULTADO
+========================================================= */
+
+.result-modal {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 100;
+
+    display: none;
+
+    place-items: center;
+
+    padding: 20px;
+
+    background: #02040bcc;
+
+    backdrop-filter: blur(7px);
+}
+
+
+.result-modal.show {
+    display: grid;
+
+    animation:
+        modalFade 0.25s ease;
+}
+
+
+@keyframes modalFade {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* CAIXA DO POPUP */
+
+.result-box {
+    width: min(
+        430px,
+        100%
+    );
+
+    padding: 35px;
+
+    text-align: center;
+
+    border-radius: 24px;
+
+    background: #101a34;
+
+    border: 1px solid #5969ff;
+
+    box-shadow:
+        0 25px 100px #0008,
+        0 0 60px #5969ff22;
+
+    animation:
+        modalPop 0.35s ease;
+}
+
+
+@keyframes modalPop {
+
+    from {
+        transform:
+            scale(0.75);
+
+        opacity: 0;
+    }
+
+    to {
+        transform:
+            scale(1);
+
+        opacity: 1;
+    }
+}
+
+
+/* TROFÉU */
+
+.trophy {
+    font-size: 3.5rem;
+}
+
+
+/* TÍTULO */
+
+.result-box h2 {
+    margin: 12px 0 5px;
+}
+
+
+/* TEMPO */
+
+.final-time {
+    margin: 12px 0 22px;
+
+    font-size: 3.2rem;
+
+    font-weight: 900;
+
+    color: var(--cyan);
+
+    text-shadow:
+        0 0 30px #45eaff55;
+}
+
+
+/* BOTÕES DO POPUP */
+
+.modal-actions {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 10px;
+}
+
+
+/* =========================================================
+   BOTÕES GERAIS
+========================================================= */
+
+.btn {
+    border: 1px solid #5365d5;
+
+    background: #131c38;
+
+    color: #fff;
+
+    border-radius: 10px;
+
+    padding: 12px 18px;
+
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+.btn:hover {
+    transform:
+        translateY(-2px);
+
+    background:
+        var(--primary);
+
+    border-color:
+        var(--primary);
+}
+
+
+.btn-primary {
+    background:
+        var(--primary);
+}
+
+
+/* =========================================================
+   RODAPÉ
+========================================================= */
+
+footer {
+    text-align: center;
+
+    padding: 35px 20px;
+
+    color: #7885a5;
+
+    border-top:
+        1px solid #1e2945;
+}
+
+
+/* =========================================================
+   RESPONSIVIDADE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .page {
+        width:
+            min(
+                calc(100% - 20px),
+                1050px
+            );
+
+        padding-top: 35px;
+    }
+
+
+    .game-card {
+        padding: 20px;
+    }
+
+
+    .choice {
+        width: 100%;
+    }
+
+
+    .click-area {
+        min-height: 380px;
+    }
+
+}

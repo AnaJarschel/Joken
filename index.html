@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogos Interativos | Jo Ken Po</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main class="page">
+    <section class="hero">
+        <span class="badge">🎮 EXPERIÊNCIAS INTERATIVAS</span>
+        <h1>Você.<br><span class="gradient">X</span><br>Computador</h1>
+        <p>Nesse jogo, foi elaborado um código para que o programa escolha aleatoriamente entre as opções, pedra, papel ou tesoura, idependentemente de sua escolha.</p>
+    </section>
+
+    <section id="jokenpo" class="game-screen active">
+        <article class="game-card">
+            <div class="game-header">
+                <div class="game-icon">🪨📄✂️</div>
+                <h2>Jo Ken Po</h2>
+                <p>Quem terá a sorte?<br>
+                 Descubra o vencedor.</p>
+            </div>
+
+            <div class="choices">
+                <button class="choice" data-choice="pedra">🪨 Pedra</button>
+                <button class="choice" data-choice="papel">📄 Papel</button>
+                <button class="choice" data-choice="tesoura">✂️ Tesoura</button>
+            </div>
+
+            <div id="jokenpoResult" class="jokenpo-result">
+                <div><strong>Escolha uma opção para começar!</strong><br><span>O computador está esperando...</span></div>
+            </div>
+        </article>
+    </section>
+
+<footer>By Ana Carolina Jarschel Santos • 4° Período de ADS</footer>
+<script src="./script.js"></script>
+</body>
+</html>
